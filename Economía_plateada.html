@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.9">
+    <title>Economía Plateada CABA - Proyecto Integrador</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .gradient-bg { background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 50%, #1e3a5f 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .fade-in { animation: fadeIn 0.8s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .nav-dot { transition: all 0.3s ease; }
+        .nav-dot.active { background-color: #2d5a87; transform: scale(1.3); }
+        .section { min-height: 100vh; scroll-snap-align: start; padding: 2rem 1rem; }
+        .highlight-box { border-left: 4px solid #2d5a87; background: linear-gradient(90deg, #f0f4f8 0%, transparent 100%); }
+        .stat-number { font-size: 2.5rem; font-weight: 800; color: #1e3a5f; }
+        .chart-container { position: relative; width: 100%; max-width: 700px; margin: 0 auto; }
+        .chart-wrapper { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        @media print { .no-print { display: none; } }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 text-base">
+
+    <!-- Navegación lateral -->
+    <nav class="fixed right-4 top-1/2 transform -translate-y-1/2 z-50 no-print hidden lg:block">
+        <div class="flex flex-col gap-2">
+            <a href="#portada" class="nav-dot w-2.5 h-2.5 rounded-full bg-gray-300 block" title="Portada"></a>
+            <a href="#contexto" class="nav-dot w-2.5 h-2.5 rounded-full bg-gray-300 block" title="Contexto"></a>
+            <a href="#hipotesis" class="nav-dot w-2.5 h-2.5 rounded-full bg-gray-300 block" title="Hipótesis"></a>
+            <a href="#metodologia" class="nav-dot w-2.5 h-2.5 rounded-full bg-gray-300 block" title="Metodología"></a>
+            <a href="#limpieza" class="nav-dot w-2.5 h-2.5 rounded-full bg-gray-300 block" title="Limpieza"></a>
+            <a href="#hallazgo1" class="nav-dot w-2.5 h-2.5 rounded-full bg-gray-300 block" title="Hallazgo 1"></a>
+            <a href="#hallazgo2" class="nav-dot w-2.5 h-2.5 rounded-full bg-gray-300 block" title="Hallazgo 2"></a>
+            <a href="#hallazgo3" class="nav-dot w-2.5 h-2.5 rounded-full bg-gray-300 block" title="Hallazgo 3"></a>
+            <a href="#limitaciones" class="nav-dot w-2.5 h-2.5 rounded-full bg-gray-300 block" title="Limitaciones"></a>
+            <a href="#recomendacion" class="nav-dot w-2.5 h-2.5 rounded-full bg-gray-300 block" title="Recomendación"></a>
+            <a href="#ml" class="nav-dot w-2.5 h-2.5 rounded-full bg-gray-300 block" title="Machine Learning"></a>
+        </div>
+    </nav>
+
+    <!-- SECCIÓN 1: PORTADA -->
+    <section id="portada" class="section gradient-bg flex items-center justify-center">
+        <div class="max-w-5xl mx-auto text-center text-white fade-in px-4">
+            <div class="mb-4">
+                <span class="inline-block px-3 py-1.5 bg-white/20 rounded-full text-xs font-medium backdrop-blur-sm">
+                    DIPLOMATURA EN CIENCIA DE DATOS E IA — TRABAJO FINAL INTEGRADOR
+                </span>
+            </div>
+            <h1 class="text-6xl font-black mb-4 leading-tight">
+                Economía Plateada
+            </h1>
+            <h2 class="text-2xl font-light mb-6 text-blue-100">
+                Hábitos de consumo de adultos mayores activos en CABA<br>
+                y oportunidades de negocio en productos de confort
+            </h2>
+            <div class="grid grid-cols-4 gap-4 mt-8 max-w-3xl mx-auto">
+                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                    <div class="text-3xl font-bold">1.000</div>
+                    <div class="text-xs text-blue-200 mt-1">Registros</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                    <div class="text-3xl font-bold">20</div>
+                    <div class="text-xs text-blue-200 mt-1">Variables</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                    <div class="text-3xl font-bold">60-95</div>
+                    <div class="text-xs text-blue-200 mt-1">Rango edad</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                    <div class="text-3xl font-bold">5</div>
+                    <div class="text-xs text-blue-200 mt-1">Comunas CABA</div>
+                </div>
+            </div>
+            <div class="mt-8 text-sm text-blue-200">
+                <p><strong>Alumna:</strong> Verónica C. Jait | <strong>Fecha:</strong> 07/07/2026</p>
+                <p class="mt-1">Alcance: CABA — Comunas 2, 6, 12, 13 y 14</p>
+            </div>
+            <div class="mt-6 animate-bounce">
+                <svg class="w-6 h-6 mx-auto text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: CONTEXTO -->
+    <section id="contexto" class="section bg-white flex items-center">
+        <div class="max-w-6xl mx-auto w-full px-4">
+            <div class="mb-8">
+                <span class="text-xs font-semibold text-blue-600 uppercase tracking-wider">Paso 1 — El Problema</span>
+                <h2 class="text-4xl font-bold text-gray-900 mt-2">La Economía Plateada en CABA</h2>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-8 items-center">
+                <div>
+                    <div class="highlight-box p-5 rounded-r-lg mb-5">
+                        <p class="text-base text-gray-700 leading-relaxed">
+                            La Ciudad de Buenos Aires es la jurisdicción <strong>más envejecida de Argentina</strong>. 
+                            Según el Censo 2022, el <strong>23% de sus habitantes</strong> son adultos mayores de 60 años 
+                            — cerca de <strong>716.000 personas</strong> — concentrados principalmente en las comunas del norte y centro.
+                        </p>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        Este segmento crece sostenidamente y, en los quintiles de ingreso medio y alto, representa un 
+                        consumidor <strong>activo, autónomo y exigente</strong> que el mercado aún no atiende adecuadamente.
+                    </p>
+                </div>
+                <div class="space-y-3">
+                    <div class="bg-blue-50 rounded-lg p-4 card-hover">
+                        <div class="flex items-start gap-3">
+                            <div class="bg-blue-600 text-white rounded-lg p-2 text-2xl font-bold">83%</div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 text-sm">Toman decisiones autónomas</h4>
+                                <p class="text-xs text-gray-600">De los mayores de 60 años</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-green-50 rounded-lg p-4 card-hover">
+                        <div class="flex items-start gap-3">
+                            <div class="bg-green-600 text-white rounded-lg p-2 text-2xl font-bold">65%</div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 text-sm">Quieren envejecer activamente</h4>
+                                <p class="text-xs text-gray-600">Generando demanda de productos de confort</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-amber-50 rounded-lg p-4 card-hover">
+                        <div class="flex items-start gap-3">
+                            <div class="bg-amber-600 text-white rounded-lg p-2 text-2xl"></div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 text-sm">El mercado los ignora</h4>
+                                <p class="text-xs text-gray-600">Operan con estereotipos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: HIPÓTESIS -->
+    <section id="hipotesis" class="section bg-gradient-to-br from-blue-50 to-indigo-50 flex items-center">
+        <div class="max-w-5xl mx-auto w-full text-center px-4">
+            <span class="text-xs font-semibold text-blue-600 uppercase tracking-wider">Pregunta de Investigación</span>
+            <h2 class="text-3xl font-bold text-gray-900 mt-3 mb-8">
+                ¿Dónde viven, cómo compran y cuánto gastan en confort los adultos mayores activos de CABA?
+            </h2>
+            
+            <div class="bg-white rounded-xl shadow-xl p-8 border-t-4 border-blue-600 mb-8">
+                <div class="text-xs font-semibold text-blue-600 uppercase tracking-wider mb-3">Hipótesis de Trabajo</div>
+                <blockquote class="text-xl font-medium text-gray-800 leading-relaxed italic">
+                    "Los adultos mayores con capacidad económica <strong class="text-blue-600 not-italic">deciden sus propias compras</strong>, 
+                    prefieren la <strong class="text-blue-600 not-italic">cercanía física al punto de venta</strong> y están dispuestos a 
+                    pagar más por productos que mejoren su <strong class="text-blue-600 not-italic">independencia, comodidad y bienestar cotidiano</strong>."
+                </blockquote>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4">
+                <div class="bg-white rounded-lg p-5 shadow-lg">
+                    <div class="text-2xl mb-2">🎯</div>
+                    <h4 class="font-bold text-gray-900 mb-1 text-sm">Objetivo</h4>
+                    <p class="text-xs text-gray-600">Identificar dónde, a quién y cómo ofrecer productos físicos de confort</p>
+                </div>
+                <div class="bg-white rounded-lg p-5 shadow-lg">
+                    <div class="text-2xl mb-2">📊</div>
+                    <h4 class="font-bold text-gray-900 mb-1 text-sm">Método</h4>
+                    <p class="text-xs text-gray-600">Análisis de datos empíricos para reemplazar estereotipos</p>
+                </div>
+                <div class="bg-white rounded-lg p-5 shadow-lg">
+                    <div class="text-2xl mb-2">💡</div>
+                    <h4 class="font-bold text-gray-900 mb-1 text-sm">Impacto</h4>
+                    <p class="text-xs text-gray-600">Decisiones comerciales basadas en evidencia</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: METODOLOGÍA -->
+    <section id="metodologia" class="section bg-white flex items-center">
+        <div class="max-w-6xl mx-auto w-full px-4">
+            <div class="mb-8">
+                <span class="text-xs font-semibold text-blue-600 uppercase tracking-wider">Paso 1 — Los Datos</span>
+                <h2 class="text-4xl font-bold text-gray-900 mt-2">Metodología y Dataset</h2>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6 mb-6">
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-3">¿Por qué un dataset simulado?</h3>
+                    <p class="text-gray-600 leading-relaxed mb-3">
+                        No existe en Argentina una base de microdatos pública que combine variables de perfil demográfico, 
+                        nivel de ingreso, gasto por rubro, autonomía de compra y canal preferido para adultos mayores en CABA.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed">
+                        La consigna del TP permite expresamente el uso de datos simulados con IA, siempre que los parámetros 
+                        estén <strong>fundamentados en fuentes reales</strong>.
+                    </p>
+                </div>
+                <div class="bg-blue-50 rounded-lg p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-3">Fuentes de calibración</h3>
+                    <ul class="space-y-3 text-sm text-gray-700">
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            <span><strong>Censo 2022 CABA</strong> — Edad, sexo, comuna</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                            <span><strong>EPH Q2-2025</strong> — Quintiles de ingreso</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                            <span><strong>ENGHo 2017-18</strong> — Gasto en salud</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                            <span><strong>Statista 2022 + AARP</strong> — Canales de compra</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-lg p-6 text-white">
+                <h3 class="text-lg font-bold mb-4">Dimensiones del Dataset</h3>
+                <div class="grid grid-cols-4 gap-4">
+                    <div>
+                        <div class="text-3xl font-bold">1.000</div>
+                        <div class="text-xs text-blue-100">Registros</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold">20</div>
+                        <div class="text-xs text-blue-100">Variables</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold">60-95</div>
+                        <div class="text-xs text-blue-100">Rango edad</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold">Q3-Q5</div>
+                        <div class="text-xs text-blue-100">Quintiles</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 5: LIMPIEZA -->
+    <section id="limpieza" class="section bg-gray-50 flex items-center">
+        <div class="max-w-6xl mx-auto w-full px-4">
+            <div class="mb-8">
+                <span class="text-xs font-semibold text-blue-600 uppercase tracking-wider">Paso 2 — Data Cleaning</span>
+                <h2 class="text-4xl font-bold text-gray-900 mt-2">Limpieza y Preparación de Datos</h2>
+                <p class="text-gray-600 mt-2">Procedimiento aplicado sobre las 1.000 filas del dataset en Microsoft Excel</p>
+            </div>
+
+            <!-- Resumen de verificación -->
+            <div class="bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl p-6 text-white mb-8">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold mb-1">✅ Dataset verificado y listo para análisis</h3>
+                        <p class="text-sm text-green-100">Los 4 chequeos estándar de Data Cleaning fueron superados exitosamente</p>
+                    </div>
+                    <div class="text-5xl">🛡️</div>
+                </div>
+            </div>
+
+            <!-- Procedimiento paso a paso -->
+            <div class="grid grid-cols-2 gap-6 mb-6">
+                <!-- Columna izquierda: Procedimiento -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                        </svg>
+                        Procedimiento de Limpieza
+                    </h3>
+                    
+                    <div class="space-y-5">
+                        <!-- Paso 1 -->
+                        <div class="flex items-start gap-3">
+                            <div class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold flex-shrink-0 text-sm">1</div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-gray-900 text-sm mb-1">Verificación de integridad</h4>
+                                <p class="text-xs text-gray-600">
+                                    Inspección visual de las 1.000 filas. <strong>Resultado:</strong> No se detectaron celdas vacías ni valores nulos en ninguna de las 20 variables.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Paso 2 -->
+                        <div class="flex items-start gap-3">
+                            <div class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold flex-shrink-0 text-sm">2</div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-gray-900 text-sm mb-1">Detección de duplicados</h4>
+                                <p class="text-xs text-gray-600">
+                                    Búsqueda de IDs duplicados (CABA0001 a CABA1000). <strong>Resultado:</strong> 1.000 IDs únicos confirmados, sin duplicados.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Paso 3 -->
+                        <div class="flex items-start gap-3">
+                            <div class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold flex-shrink-0 text-sm">3</div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-gray-900 text-sm mb-1">Estandarización de formatos</h4>
+                                <p class="text-xs text-gray-600">
+                                    Aplicación de formato de moneda ($) a 6 columnas de ingresos/gastos y formato de porcentaje (%) a 4 columnas.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Paso 4 -->
+                        <div class="flex items-start gap-3">
+                            <div class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold flex-shrink-0 text-sm">4</div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-gray-900 text-sm mb-1">Corrección ortográfica</h4>
+                                <p class="text-xs text-gray-600">
+                                    Revisión de textos con tildes y ñ en variables categóricas (barrios, fuentes de ingreso, cobertura de salud).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Paso 5 -->
+                        <div class="flex items-start gap-3">
+                            <div class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold flex-shrink-0 text-sm">5</div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-gray-900 text-sm mb-1">Codificación UTF-8</h4>
+                                <p class="text-xs text-gray-600">
+                                    Verificación de importación sin errores de caracteres especiales (acentos, eñes) en todas las columnas de texto.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Paso 6 -->
+                        <div class="flex items-start gap-3">
+                            <div class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold flex-shrink-0 text-sm">6</div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-gray-900 text-sm mb-1">Ingeniería de variable</h4>
+                                <p class="text-xs text-gray-600">
+                                    Creación de columna calculada <strong>Grupo_etario</strong> a partir de la variable Edad, con 6 categorías para análisis por cohorte.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: Tabla de resultados -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Resultados de Verificación
+                    </h3>
+                    
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b-2 border-gray-200">
+                                <th class="text-left py-2 text-gray-600 font-semibold">Chequeo</th>
+                                <th class="text-center py-2 text-gray-600 font-semibold">Estado</th>
+                                <th class="text-right py-2 text-gray-600 font-semibold">Detalle</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-xs">
+                            <tr class="border-b border-gray-100">
+                                <td class="py-2.5 font-medium">Valores faltantes</td>
+                                <td class="py-2.5 text-center"><span class="bg-green-100 text-green-800 px-2 py-0.5 rounded-full text-xs font-bold">OK</span></td>
+                                <td class="py-2.5 text-right text-gray-600">0 de 20.000 celdas</td>
+                            </tr>
+                            <tr class="border-b border-gray-100">
+                                <td class="py-2.5 font-medium">Filas duplicadas</td>
+                                <td class="py-2.5 text-center"><span class="bg-green-100 text-green-800 px-2 py-0.5 rounded-full text-xs font-bold">OK</span></td>
+                                <td class="py-2.5 text-right text-gray-600">1.000 IDs únicos</td>
+                            </tr>
+                            <tr class="border-b border-gray-100">
+                                <td class="py-2.5 font-medium">Formatos numéricos</td>
+                                <td class="py-2.5 text-center"><span class="bg-green-100 text-green-800 px-2 py-0.5 rounded-full text-xs font-bold">OK</span></td>
+                                <td class="py-2.5 text-right text-gray-600">10 columnas formateadas</td>
+                            </tr>
+                            <tr class="border-b border-gray-100">
+                                <td class="py-2.5 font-medium">Ortografía de textos</td>
+                                <td class="py-2.5 text-center"><span class="bg-green-100 text-green-800 px-2 py-0.5 rounded-full text-xs font-bold">OK</span></td>
+                                <td class="py-2.5 text-right text-gray-600">Tildes y ñ corregidas</td>
+                            </tr>
+                            <tr class="border-b border-gray-100">
+                                <td class="py-2.5 font-medium">Codificación UTF-8</td>
+                                <td class="py-2.5 text-center"><span class="bg-green-100 text-green-800 px-2 py-0.5 rounded-full text-xs font-bold">OK</span></td>
+                                <td class="py-2.5 text-right text-gray-600">Importación limpia</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 font-medium">Columna calculada</td>
+                                <td class="py-2.5 text-center"><span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full text-xs font-bold">NEW</span></td>
+                                <td class="py-2.5 text-right text-gray-600">Grupo_etario agregada</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Categorías de Grupo_etario -->
+                    <div class="mt-5 p-4 bg-blue-50 rounded-lg">
+                        <h4 class="font-bold text-gray-900 text-sm mb-2">📊 Categorías de Grupo_etario creadas</h4>
+                        <div class="grid grid-cols-3 gap-2 text-xs">
+                            <div class="bg-white rounded px-2 py-1.5 text-center">
+                                <div class="font-bold text-blue-600">Menor de 64</div>
+                                <div class="text-gray-500">n=176</div>
+                            </div>
+                            <div class="bg-white rounded px-2 py-1.5 text-center">
+                                <div class="font-bold text-blue-600">64-69</div>
+                                <div class="text-gray-500">n=269</div>
+                            </div>
+                            <div class="bg-white rounded px-2 py-1.5 text-center">
+                                <div class="font-bold text-blue-600">70-74</div>
+                                <div class="text-gray-500">n=225</div>
+                            </div>
+                            <div class="bg-white rounded px-2 py-1.5 text-center">
+                                <div class="font-bold text-blue-600">75-79</div>
+                                <div class="text-gray-500">n=171</div>
+                            </div>
+                            <div class="bg-white rounded px-2 py-1.5 text-center">
+                                <div class="font-bold text-blue-600">80-84</div>
+                                <div class="text-gray-500">n=106</div>
+                            </div>
+                            <div class="bg-white rounded px-2 py-1.5 text-center">
+                                <div class="font-bold text-blue-600">85+</div>
+                                <div class="text-gray-500">n=53</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nota metodológica -->
+            <div class="bg-amber-50 border-l-4 border-amber-400 rounded-r-lg p-5">
+                <div class="flex items-start gap-3">
+                    <div class="text-2xl">📝</div>
+                    <div>
+                        <h4 class="font-bold text-gray-900 text-sm mb-1">Nota sobre el dataset</h4>
+                        <p class="text-xs text-gray-700">
+                            El dataset simulado fue generado directamente en formato <strong>.xlsx</strong> con la columna <code class="bg-gray-200 px-1 rounded">Grupo_etario</code> 
+                            ya calculada, por lo que no aplicó el escenario de errores de delimitador/codificación propio de la importación de CSV. 
+                            Los archivos original (CSV) y limpio (Excel) se entregan como evidencia del procedimiento.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 6: HALLAZGO 1 -->
+    <section id="hallazgo1" class="section bg-white flex items-center">
+        <div class="max-w-6xl mx-auto w-full px-4">
+            <div class="mb-6 text-center">
+                <span class="text-xs font-semibold text-blue-600 uppercase tracking-wider">Pregunta 1 — Análisis Geográfico</span>
+                <h2 class="text-4xl font-bold text-gray-900 mt-2">Concentración del Cliente Ideal por Comuna</h2>
+                <p class="text-lg text-gray-600 mt-2">¿Dónde viven los adultos mayores activos de quintiles Q4 y Q5?</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-8 items-center">
+                <div class="chart-wrapper">
+                    <canvas id="chartComunas"></canvas>
+                </div>
+                <div>
+                    <div class="highlight-box p-5 rounded-r-lg mb-5">
+                        <div class="stat-number">263</div>
+                        <p class="text-base text-gray-700">
+                            Clientes ideales identificados (<strong>26,3%</strong> del total del dataset)
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center p-2.5 bg-blue-50 rounded">
+                            <span class="font-medium text-sm">🥇 Belgrano/Núñez/Colegiales</span>
+                            <span class="font-bold text-blue-600 text-sm">26,2%</span>
+                        </div>
+                        <div class="flex justify-between items-center p-2.5 bg-blue-50 rounded">
+                            <span class="font-medium text-sm">🥈 Villa Urquiza/Saavedra</span>
+                            <span class="font-bold text-blue-600 text-sm">22,1%</span>
+                        </div>
+                        <div class="flex justify-between items-center p-2.5 bg-blue-50 rounded">
+                            <span class="font-medium text-sm">🥉 Palermo</span>
+                            <span class="font-bold text-blue-600 text-sm">19,4%</span>
+                        </div>
+                        <div class="flex justify-between items-center p-2.5 bg-gray-50 rounded">
+                            <span class="font-medium text-sm">Recoleta</span>
+                            <span class="font-bold text-gray-600 text-sm">19,0%</span>
+                        </div>
+                        <div class="flex justify-between items-center p-2.5 bg-gray-50 rounded">
+                            <span class="font-medium text-sm">Caballito</span>
+                            <span class="font-bold text-gray-600 text-sm">13,3%</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 p-3 bg-amber-50 rounded border-l-4 border-amber-400">
+                        <p class="text-xs text-amber-900">
+                            <strong>💡 Insight clave:</strong> Las 3 comunas principales concentran el <strong>67,7%</strong> del segmento ideal. 
+                            Esto sugiere reforzar Belgrano y Villa Urquiza como ubicaciones de peso similar a Palermo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 7: HALLAZGO 2 -->
+    <section id="hallazgo2" class="section bg-gradient-to-br from-gray-50 to-blue-50 flex items-center">
+        <div class="max-w-6xl mx-auto w-full px-4">
+            <div class="mb-6 text-center">
+                <span class="text-xs font-semibold text-blue-600 uppercase tracking-wider">Pregunta 2 — Comportamiento</span>
+                <h2 class="text-4xl font-bold text-gray-900 mt-2">Autonomía de Compra y Canal según Grupo Etario</h2>
+                <p class="text-lg text-gray-600 mt-2">¿Cómo varía el canal de compra preferido y la autonomía según la edad?</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6 items-start">
+                <div class="flex flex-col gap-4">
+                    <div class="bg-white rounded-lg shadow-lg p-5">
+                        <h4 class="font-bold text-gray-900 mb-3 text-sm">📊 Tabla de datos</h4>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-2 py-2 text-left">Grupo etario (n)</th>
+                                        <th class="px-2 py-2 text-center">Autónomo/a</th>
+                                        <th class="px-2 py-2 text-center">Online</th>
+                                        <th class="px-2 py-2 text-center">Familiar</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    <tr><td class="px-2 py-2">Menor de 64 (n=176)</td><td class="px-2 py-2 text-center font-bold text-blue-900">90,3%</td><td class="px-2 py-2 text-center text-blue-500">29,5%</td><td class="px-2 py-2 text-center text-red-500">0%</td></tr>
+                                    <tr><td class="px-2 py-2">64-69 (n=269)</td><td class="px-2 py-2 text-center font-bold text-blue-900">92,2%</td><td class="px-2 py-2 text-center text-blue-500">17,1%</td><td class="px-2 py-2 text-center text-red-500">0%</td></tr>
+                                    <tr><td class="px-2 py-2">70-74 (n=225)</td><td class="px-2 py-2 text-center font-bold text-blue-900">73,8%</td><td class="px-2 py-2 text-center text-blue-500">18,2%</td><td class="px-2 py-2 text-center text-red-500 font-bold">3,1%</td></tr>
+                                    <tr><td class="px-2 py-2">75-79 (n=171)</td><td class="px-2 py-2 text-center font-bold text-blue-900">78,4%</td><td class="px-2 py-2 text-center text-blue-500">18,1%</td><td class="px-2 py-2 text-center text-red-500 font-bold">5,3%</td></tr>
+                                    <tr><td class="px-2 py-2">80-84 (n=106)</td><td class="px-2 py-2 text-center font-bold text-blue-900">79,2%</td><td class="px-2 py-2 text-center text-blue-500">9,4%</td><td class="px-2 py-2 text-center text-red-500 font-bold">3,8%</td></tr>
+                                    <tr class="bg-amber-50"><td class="px-2 py-2 font-bold">85+ (n=53)</td><td class="px-2 py-2 text-center font-bold text-blue-900">69,8%</td><td class="px-2 py-2 text-center text-blue-500">11,3%</td><td class="px-2 py-2 text-center text-red-500 font-bold">11,3%</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="p-3 bg-green-50 rounded border-l-4 border-green-400">
+                        <p class="text-xs text-green-900">
+                            <strong>✅ Hipótesis confirmada:</strong> La autonomía se mantiene alta (69,8% - 92,2%) en todos los tramos. 
+                            El adulto mayor <strong>sigue siendo el decisor</strong>, pero delega la logística física en su red familiar a partir de los 85 años.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="chart-wrapper h-full flex flex-col">
+                    <div class="flex-grow relative" style="min-height: 380px;">
+                        <canvas id="chartCanales"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 8: HALLAZGO 3 -->
+    <section id="hallazgo3" class="section bg-white flex items-center">
+        <div class="max-w-6xl mx-auto w-full px-4">
+            <div class="mb-8 text-center">
+                <span class="text-xs font-semibold text-blue-600 uppercase tracking-wider">Pregunta 3 — Segmentación</span>
+                <h2 class="text-4xl font-bold text-gray-900 mt-2">Segmento de Mayor Disposición a Pagar</h2>
+                <p class="text-lg text-gray-600 mt-2">¿Qué combinación de quintil y actividad define al cliente más valioso?</p>
+            </div>
+
+            <div class="bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl p-6 mb-6 border-2 border-amber-200">
+                <div class="text-center">
+                    <div class="inline-block bg-amber-500 text-white px-4 py-1.5 rounded-full text-xs font-bold mb-3">
+                        🏆 SEGMENTO TOP
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Q5 + Activo</h3>
+                    <div class="stat-number text-amber-600">8,78%</div>
+                    <p class="text-base text-gray-700">del ingreso destinado a confort del hogar</p>
+                    <p class="text-xs text-gray-600 mt-1">(n=113 | 11,3% del dataset total)</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 mb-6">
+                <div class="bg-white rounded-lg shadow-lg p-5 border-t-4 border-amber-500">
+                    <div class="text-xs font-semibold text-amber-600 mb-1"> Q5 + Activo</div>
+                    <div class="text-2xl font-bold text-gray-900">8,78%</div>
+                    <p class="text-xs text-gray-600 mt-1">Mayor disposición a pagar</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-5 border-t-4 border-blue-400">
+                    <div class="text-xs font-semibold text-blue-600 mb-1">🥈 Q4 + Activo</div>
+                    <div class="text-2xl font-bold text-gray-900">7,97%</div>
+                    <p class="text-xs text-gray-600 mt-1">Segmento principal volumen</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-5 border-t-4 border-green-400">
+                    <div class="text-xs font-semibold text-green-600 mb-1"> Q3 + Activo</div>
+                    <div class="text-2xl font-bold text-gray-900">7,51%</div>
+                    <p class="text-xs text-gray-600 mt-1">Oportunidad de entrada</p>
+                </div>
+            </div>
+
+            <div class="highlight-box p-5 rounded-r-lg">
+                <h4 class="font-bold text-gray-900 mb-1 text-sm"> Hallazgo clave</h4>
+                <p class="text-gray-700 text-sm">
+                    Dentro de <strong>cada quintil</strong>, ser <strong>'Activo'</strong> implica el mayor porcentaje de ingreso 
+                    destinado a confort. La <strong>actividad física/social</strong> —no solo el ingreso— es un driver clave del gasto en bienestar.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 9: LIMITACIONES -->
+    <section id="limitaciones" class="section bg-gray-100 flex items-center">
+        <div class="max-w-5xl mx-auto w-full px-4">
+            <div class="mb-8">
+                <span class="text-xs font-semibold text-gray-600 uppercase tracking-wider">Transparencia</span>
+                <h2 class="text-4xl font-bold text-gray-900 mt-2">Limitaciones del Estudio</h2>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white rounded-lg p-5 shadow-lg card-hover">
+                    <div class="flex items-start gap-3">
+                        <div class="bg-amber-100 text-amber-600 rounded-lg p-2 text-xl">⚠️</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1 text-sm">Dataset simulado</h4>
+                            <p class="text-xs text-gray-600">
+                                Aunque calibrado con fuentes reales, no reemplaza una encuesta primaria. Los patrones son indicativos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg p-5 shadow-lg card-hover">
+                    <div class="flex items-start gap-3">
+                        <div class="bg-amber-100 text-amber-600 rounded-lg p-2 text-xl">📉</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1 text-sm">Tamaño muestral en 85+</h4>
+                            <p class="text-xs text-gray-600">
+                                El tramo de 85+ años tiene n=53 registros. Interpretar como tendencia, no como dato concluyente.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg p-5 shadow-lg card-hover">
+                    <div class="flex items-start gap-3">
+                        <div class="bg-amber-100 text-amber-600 rounded-lg p-2 text-xl">️</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1 text-sm">Alcance geográfico limitado</h4>
+                            <p class="text-xs text-gray-600">
+                                El estudio se limita a 5 comunas de CABA (2, 6, 12, 13, 14). No es extrapolable a otras zonas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg p-5 shadow-lg card-hover">
+                    <div class="flex items-start gap-3">
+                        <div class="bg-amber-100 text-amber-600 rounded-lg p-2 text-xl"></div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1 text-sm">Temporalidad de fuentes</h4>
+                            <p class="text-xs text-gray-600">
+                                Algunas fuentes base (ENGHo 2017-18) tienen antigüedad. Los patrones pueden haber variado.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 bg-blue-50 rounded-lg p-4 border-l-4 border-blue-400">
+                <p class="text-sm text-gray-700">
+                    <strong>🎯 Nota metodológica:</strong> Estas limitaciones no invalidan los hallazgos, sino que 
+                    establecen el marco de interpretación. El valor del estudio está en la <strong>direccionalidad de los patrones</strong> 
+                    detectados, coherentes con la evidencia internacional.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 10: RECOMENDACIÓN -->
+    <section id="recomendacion" class="section bg-gradient-to-br from-green-50 to-emerald-50 flex items-center">
+        <div class="max-w-5xl mx-auto w-full px-4">
+            <div class="mb-8 text-center">
+                <span class="text-xs font-semibold text-green-600 uppercase tracking-wider">Conclusión Accionable</span>
+                <h2 class="text-4xl font-bold text-gray-900 mt-2">Recomendación de Negocio</h2>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-xl p-8 mb-6">
+                <div class="text-center mb-6">
+                    <div class="inline-block bg-green-500 text-white px-4 py-1.5 rounded-full text-sm font-bold mb-4">
+                        📍 ESTRATEGIA RECOMENDADA
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex items-start gap-3 p-3 bg-green-50 rounded">
+                        <div class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold flex-shrink-0 text-sm">1</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-sm">Ubicación del local físico</h4>
+                            <p class="text-xs text-gray-700">
+                                Priorizar <strong>Belgrano/Núñez</strong> y <strong>Villa Urquiza/Saavedra</strong> como ubicaciones de peso similar.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 p-3 bg-green-50 rounded">
+                        <div class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold flex-shrink-0 text-sm">2</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-sm">Estrategia de canal</h4>
+                            <p class="text-xs text-gray-700">
+                                <strong>Canal físico como principal</strong> para todo el segmento. Reforzar canal digital hacia menores de 69 años.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 p-3 bg-green-50 rounded">
+                        <div class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold flex-shrink-0 text-sm">3</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-sm">Comunicación y marketing</h4>
+                            <p class="text-xs text-gray-700">
+                                Dirigir mensajes al <strong>adulto mayor como decisor</strong>, excepto en el tramo 85+ (11,3% familiar compra).
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 p-3 bg-green-50 rounded">
+                        <div class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold flex-shrink-0 text-sm">4</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-sm">Mix de productos</h4>
+                            <p class="text-xs text-gray-700">
+                                Enfocar en productos de <strong>confort y vida diaria</strong> que mejoren la independencia.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-green-600 to-emerald-600 rounded-lg p-5 text-white text-center">
+                <h3 class="text-lg font-bold mb-2">💰 Impacto estimado</h3>
+                <p class="text-sm">
+                    Concentrar el 67,7% del esfuerzo comercial en solo 3 comunas maximiza el ROI 
+                    y reduce costos de expansión inicial.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 11: MACHINE LEARNING -->
+    <section id="ml" class="section bg-white flex items-center">
+        <div class="max-w-6xl mx-auto w-full px-4">
+            <div class="mb-8">
+                <span class="text-xs font-semibold text-purple-600 uppercase tracking-wider">Paso 3 — Propuesta Conceptual</span>
+                <h2 class="text-4xl font-bold text-gray-900 mt-2">Machine Learning: Clustering</h2>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6 mb-6">
+                <div class="bg-purple-50 rounded-lg p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-3">🎯 Enfoque: Agrupamiento (Clustering)</h3>
+                    <p class="text-gray-700 leading-relaxed mb-3">
+                        No se busca predecir una etiqueta conocida ni un valor numérico, sino <strong>descubrir grupos naturales</strong> 
+                        de consumidores con patrones de comportamiento similares.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        Esto permite definir <strong>segmentos comerciales accionables</strong> para diseñar estrategias diferenciadas.
+                    </p>
+                </div>
+
+                <div class="bg-blue-50 rounded-lg p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-3">📊 Variables de entrada</h3>
+                    <ul class="space-y-1.5 text-sm text-gray-700">
+                        <li class="flex items-center gap-2"><span class="text-blue-600">•</span> Quintil de ingreso y fuente principal</li>
+                        <li class="flex items-center gap-2"><span class="text-blue-600">•</span> Nivel de actividad</li>
+                        <li class="flex items-center gap-2"><span class="text-blue-600">•</span> % ingreso destinado a confort</li>
+                        <li class="flex items-center gap-2"><span class="text-blue-600">•</span> Autonomía de compra</li>
+                        <li class="flex items-center gap-2"><span class="text-blue-600">•</span> Canal de compra preferido</li>
+                        <li class="flex items-center gap-2"><span class="text-blue-600">•</span> Vive solo / Vivienda propia</li>
+                        <li class="flex items-center gap-2"><span class="text-blue-600">•</span> Comuna de residencia</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-purple-600 to-indigo-600 rounded-lg p-6 text-white mb-6">
+                <h3 class="text-lg font-bold mb-4"> Segmentos esperados</h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-lg p-3">
+                        <h4 class="font-bold mb-1 text-sm">1. Consumidor activo autónomo de alto valor</h4>
+                        <p class="text-xs text-purple-100">Q4-Q5, activo, local del barrio → Cliente principal del local físico</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-lg p-3">
+                        <h4 class="font-bold mb-1 text-sm">2. Consumidor activo digital</h4>
+                        <p class="text-xs text-purple-100">Q4-Q5, activo, compra online → Canal e-commerce prioritario</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-lg p-3">
+                        <h4 class="font-bold mb-1 text-sm">3. Consumidor con red familiar</h4>
+                        <p class="text-xs text-purple-100">Q3-Q4, compra compartida → Comunicación dirigida a hijos adultos</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-lg p-3">
+                        <h4 class="font-bold mb-1 text-sm">4. Consumidor sedentario ingreso medio</h4>
+                        <p class="text-xs text-purple-100">Q3, menor gasto en confort → Segmento secundario</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box p-5 rounded-r-lg">
+                <h4 class="font-bold text-gray-900 mb-2 text-sm">🎯 Valor para la toma de decisiones</h4>
+                <p class="text-gray-700 text-sm">
+                    Identificar estos clusters de forma automática permitirá a la empresa <strong>diseñar campañas de marketing diferenciadas</strong>, 
+                    <strong>optimizar el inventario</strong> del local físico según el perfil dominante, y <strong>anticipar la demanda</strong> 
+                    de productos de confort según la estacionalidad y el perfil demográfico.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-white px-6 py-8">
+        <div class="max-w-6xl mx-auto text-center">
+            <h3 class="text-xl font-bold mb-2">Economía Plateada CABA</h3>
+            <p class="text-gray-400 mb-4 text-sm">Proyecto Integrador — Diplomatura en Ciencia de Datos e IA</p>
+            <div class="flex justify-center gap-6 text-xs text-gray-500">
+                <span>Alumna: Verónica C. Jait</span>
+                <span>•</span>
+                <span>07/07/2026</span>
+            </div>
+            <div class="mt-6 pt-6 border-t border-gray-800 text-xs text-gray-600">
+                <p>Fuentes: Censo 2022 CABA, EPH Q2-2025, ENGHo 2017-18, EAH GCBA 2022, Encuesta Europea de Salud España 2022, Statista 2022, AARP Report, Silver Economy Market Report 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Navegación activa
+        const sections = document.querySelectorAll('section');
+        const navDots = document.querySelectorAll('.nav-dot');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navDots.forEach(dot => {
+                dot.classList.remove('active');
+                if (dot.getAttribute('href').slice(1) === current) {
+                    dot.classList.add('active');
+                }
+            });
+        });
+
+        // GRÁFICO 1: Concentración por Comuna (Barras)
+        const ctxComunas = document.getElementById('chartComunas').getContext('2d');
+        new Chart(ctxComunas, {
+            type: 'bar',
+            data: {
+                labels: ['Belgrano/Núñez/Colegiales', 'Villa Urquiza/Saavedra', 'Palermo', 'Recoleta', 'Caballito'],
+                datasets: [{
+                    label: 'Clientes Ideales (n)',
+                    data: [69, 58, 51, 50, 35],
+                    backgroundColor: [
+                        '#1e3a5f',
+                        '#2d5a87',
+                        '#4a7fb5',
+                        '#7ba3cc',
+                        '#b0c4de'
+                    ],
+                    borderColor: [
+                        '#1e3a5f',
+                        '#2d5a87',
+                        '#4a7fb5',
+                        '#7ba3cc',
+                        '#b0c4de'
+                    ],
+                    borderWidth: 2,
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: { display: false },
+                    title: {
+                        display: true,
+                        text: 'Concentración del Cliente Ideal (Q4/Q5 Activos) por Comuna',
+                        font: { size: 14, weight: 'bold' },
+                        padding: 15
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Cantidad de clientes', font: { size: 11 } },
+                        grid: { color: '#f0f0f0' }
+                    },
+                    x: {
+                        title: { display: true, text: 'Comunas de CABA', font: { size: 11 } },
+                        grid: { display: false }
+                    }
+                },
+                animation: {
+                    duration: 1500,
+                    easing: 'easeOutQuart'
+                }
+            }
+        });
+
+        // GRÁFICO 2: Autonomía y Canal según Grupo Etario (Líneas con 3 series)
+        const ctxCanales = document.getElementById('chartCanales').getContext('2d');
+        new Chart(ctxCanales, {
+            type: 'line',
+            data: {
+                labels: ['Menor de 64\n(n=176)', '64-69\n(n=269)', '70-74\n(n=225)', '75-79\n(n=171)', '80-84\n(n=106)', '85+\n(n=53)'],
+                datasets: [
+                    {
+                        label: 'Autónomo/a (%)',
+                        data: [90.3, 92.2, 73.8, 78.4, 79.2, 69.8],
+                        borderColor: '#1e3a5f',
+                        backgroundColor: 'rgba(30, 58, 95, 0.1)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#1e3a5f',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
+                        tension: 0.3,
+                        fill: false
+                    },
+                    {
+                        label: 'Canal online (%)',
+                        data: [29.5, 17.1, 18.2, 18.1, 9.4, 11.3],
+                        borderColor: '#4a7fb5',
+                        backgroundColor: 'rgba(74, 127, 181, 0.1)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#4a7fb5',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
+                        tension: 0.3,
+                        fill: false
+                    },
+                    {
+                        label: 'Canal familiar compra (%)',
+                        data: [0, 0, 3.1, 5.3, 3.8, 11.3],
+                        borderColor: '#dc2626',
+                        backgroundColor: 'rgba(220, 38, 38, 0.1)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#dc2626',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
+                        tension: 0.3,
+                        fill: false
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { padding: 15, usePointStyle: true, font: { size: 11 } }
+                    },
+                    title: {
+                        display: true,
+                        text: 'P2 — Autonomía de compra y canal según grupo etario',
+                        font: { size: 14, weight: 'bold' },
+                        padding: 15
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: { display: true, text: '% del grupo etario', font: { size: 11 } },
+                        grid: { color: '#f0f0f0' }
+                    },
+                    x: {
+                        title: { display: true, text: 'Grupo etario', font: { size: 11 } },
+                        grid: { display: false }
+                    }
+                },
+                animation: {
+                    duration: 2000,
+                    easing: 'easeOutQuart'
+                }
+            }
+        });
+
+        // Animación de entrada para elementos
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card-hover, .highlight-box').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
